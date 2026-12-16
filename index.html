@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Powderworks — falling sand simulation</title>
+<!-- bump ?v= on any style.css/game.js change so open tabs can't run stale code -->
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title">POWDER<span>WORKS</span></div>
+    <nav id="tabs"></nav>
+    <div id="toolbar-right">
+      <select id="world-preset" class="hidden" title="World preset — loading one replaces the current World map"></select>
+      <button id="btn-export-map" class="tool-btn hidden" title="Export the current World map as code — paste it back to have it added as a real preset">Export Map</button>
+      <button id="btn-mode" class="tool-btn" title="Switch to the large World map">World →</button>
+      <button id="btn-inspect" class="tool-btn" title="Inspect a cell (I) — identifies elements and adds unknown ones to your palette">Inspect</button>
+      <button id="btn-eraser" class="tool-btn" title="Eraser (E)">Erase</button>
+      <button id="btn-heatview" class="tool-btn" title="Toggle temperature view (H)">Heat</button>
+      <button id="btn-elecview" title="Toggle Electric View (V)">⚡ Electric</button>
+      <button id="btn-pause" class="tool-btn" title="Pause / resume (Space)">‖ Pause</button>
+      <button id="btn-clear" class="tool-btn" title="Clear the world (C)">✕ Clear</button>
+      <button id="btn-codex" class="tool-btn" title="Element codex (X) — every element, discovered or not">☰ Elements</button>
+    </div>
+  </header>
+
+  <div id="palette"></div>
+
+  <main id="stage">
+    <canvas id="canvas"></canvas>
+    <div id="inspect-panel" class="hidden">
+      <button id="inspect-close">×</button>
+      <h3 id="ip-name">—</h3>
+      <div id="ip-desc"></div>
+      <table>
+        <tr><td>State</td><td id="ip-state"></td></tr>
+        <tr><td>Temperature</td><td id="ip-temp"></td></tr>
+        <tr><td>Density</td><td id="ip-density"></td></tr>
+        <tr><td>Properties</td><td id="ip-props"></td></tr>
+      </table>
+    </div>
+    <div id="toasts"></div>
+  </main>
+
+  <div id="codex-overlay" class="hidden"></div>
+  <aside id="codex-panel" class="hidden">
+    <div id="codex-header">
+      <h2>Element Codex</h2>
+      <span id="codex-progress"></span>
+      <button id="codex-reset" title="Forget every discovered element and start the hunt over. Starters stay.">Reset</button>
+      <button id="codex-close">×</button>
+    </div>
+    <div id="codex-list"></div>
+  </aside>
+
+  <div id="export-overlay" class="hidden"></div>
+  <aside id="export-panel" class="hidden">
+    <div id="export-header">
+      <h2>Export Map</h2>
+      <button id="export-close">×</button>
+    </div>
+    <p id="export-hint">
+      A temporary dev tool — paste this whole block into your conversation
+      to have it added as a real World preset.
+    </p>
+    <textarea id="export-text" readonly spellcheck="false"></textarea>
+    <button id="export-copy" class="tool-btn">Copy to clipboard</button>
+    <span id="export-copy-status"></span>
+  </aside>
+
+  <footer id="bottombar">
+    <div id="brush-group">
+      <label for="brush">Brush</label>
+      <input type="range" id="brush" min="1" max="24" value="4">
+      <span id="brush-size">4</span>
+    </div>
+    <div id="status">
+      <span id="sel-name">Sand</span>
+      <span id="hover-info"></span>
+      <span id="fps"></span>
+    </div>
+    <div id="discovery-count"></div>
+  </footer>
+</div>
+
+<!-- Load your JavaScript files here -->
+<script src="game.js?v=52"></script>
+<!-- <script src="elements.js?v=1"></script> -->
+</body>
+</html>
